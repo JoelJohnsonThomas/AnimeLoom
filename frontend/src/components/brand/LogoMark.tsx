@@ -6,10 +6,7 @@ interface LogoMarkProps {
   className?: string;
 }
 
-/**
- * AnimeLoom brand mark: pink→blue gradient square with stylised inner "AL" glyph.
- * Used in the sidebar header and the Dashboard hero.
- */
+/** Brand mark for Anime Gen & Editor, used in the sidebar and dashboard. */
 export function LogoMark({ size = 32, withWordmark, className }: LogoMarkProps) {
   return (
     <div className={cn('flex items-center gap-2.5', className)}>
@@ -45,7 +42,7 @@ export function LogoMark({ size = 32, withWordmark, className }: LogoMarkProps) 
           className="text-fg-1 font-display font-bold tracking-tight"
           style={{ fontSize: size * 0.52 }}
         >
-          AnimeLoom
+          Anime Gen &amp; Editor
         </span>
       )}
     </div>
