@@ -107,7 +107,14 @@ def _run_anime(job_id: str, req: TextToAnimeRequest):
     _jobs[job_id].status = "running"
     try:
         director = DirectorAgent(_warehouse, quality=req.quality)
-        result = director.process_text_story(req.text, story_id=job_id)
+        result = director.process_text_story(
+            req.text,
+            story_id=job_id,
+            width=req.width,
+            height=req.height,
+            target_fps=req.target_fps,
+            num_frames=req.num_frames,
+        )
         _jobs[job_id].status = "completed"
         _jobs[job_id].progress = 1.0
         _jobs[job_id].result = result

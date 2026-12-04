@@ -339,3 +339,30 @@ Contributions welcome.
 4. Push to the branch
 5. Open a pull request
 
+
+
+## Anime Movie Studio — Sakuga Edition
+
+The dedicated **Anime Movie Studio** workspace is available from the sidebar at
+`/movie-studio`. It accepts a story brief, uses the existing AnimeLoom character
+and shot pipeline, and requests the Wan landscape generation bucket (832×480).
+The completed film is normalized with FFmpeg to a 1920×1080, 16:9 H.264 MP4
+delivery file when FFmpeg is available. The native Wan render is not itself
+1920×1080; the final step is a spatial resize/crop, not native 1080p model
+generation.
+
+The quality selector chooses AnimeLoom's existing backend preset. It does not
+guarantee hand-drawn sakuga animation: output style, temporal coherence, and
+identity consistency depend on the actual model weights, adapters, reference
+assets, and available GPU. A CUDA-capable GPU and model setup are required for
+real video generation; CPU/offline fallbacks are for development only.
+
+### Validate the web application
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
+
+GitHub Actions runs this frontend build on pull requests and feature-branch pushes.

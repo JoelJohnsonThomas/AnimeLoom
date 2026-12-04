@@ -1,26 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Wand2, UserPlus, Film, Users, CheckCircle2, Activity } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { SakuraOverlay } from '@/components/brand/SakuraOverlay';
 import { useCharacters } from '@/lib/hooks/useCharacters';
 import { useHealth } from '@/lib/hooks/useHealth';
-
-interface RecentJob {
-  id: string;
-  shots: number;
-  chars: number;
-  score: number;
-  status: 'completed' | 'failed' | 'running';
-  time: string;
-}
-
-const RECENT_JOBS: RecentJob[] = [
-  { id: 'chainsaw_ep01', shots: 5, chars: 3, score: 0.88, status: 'completed', time: '2 hours ago' },
-  { id: 'haikyuu_intro', shots: 3, chars: 2, score: 0.92, status: 'completed', time: 'Yesterday' },
-  { id: 'demo_story_01', shots: 2, chars: 1, score: 0.79, status: 'failed', time: '2 days ago' },
-];
 
 function StatTile({ icon: Icon, label, value }: { icon: typeof Wand2; label: string; value: string | number }) {
   return (
@@ -98,47 +82,18 @@ export function Dashboard() {
         <StatTile icon={Users} label="Characters" value={charCount} />
         <StatTile icon={CheckCircle2} label="LoRA Trained" value={trained} />
         <StatTile icon={Film} label="Shots Generated" value={shotsTotal} />
-        <StatTile icon={Activity} label="Avg Quality" value="0.87" />
+        <StatTile icon={Activity} label="Avg Quality" value="—" />
       </div>
 
       {/* Recent jobs */}
       <section>
         <h3 className="text-[14px] font-semibold text-fg-1 mb-3">Recent jobs</h3>
-        <Card padded={false}>
-          <div className="grid grid-cols-[1fr_60px_1fr_60px_90px_100px] gap-3 px-4 py-2.5 border-b border-border-subtle bg-bg-deep text-[10px] font-semibold uppercase tracking-wider text-fg-hint">
-            <span>Story</span>
-            <span className="text-center">Shots</span>
-            <span>Characters</span>
-            <span className="text-right">Score</span>
-            <span className="text-right">Status</span>
-            <span className="text-right">Time</span>
+        <Card>
+          <div className="flex flex-col items-center justify-center py-8 text-center">
+            <Film size={26} className="text-fg-3 mb-2" />
+            <p className="text-[13px] font-semibold text-fg-1">No generation history yet</p>
+            <p className="text-[12px] text-fg-hint mt-1">Completed and failed jobs will appear here once the backend is connected.</p>
           </div>
-          {RECENT_JOBS.map((j, i) => (
-            <div
-              key={j.id}
-              className={`grid grid-cols-[1fr_60px_1fr_60px_90px_100px] gap-3 px-4 py-3 items-center text-[12px] ${
-                i < RECENT_JOBS.length - 1 ? 'border-b border-border-faint' : ''
-              }`}
-            >
-              <span className="font-mono text-fg-1 truncate">{j.id}</span>
-              <span className="text-center text-fg-2">{j.shots}</span>
-              <span className="text-fg-2">{j.chars} characters</span>
-              <span
-                className="text-right font-semibold font-mono"
-                style={{
-                  color: j.score >= 0.85 ? 'var(--color-green)' : 'var(--color-gold)',
-                }}
-              >
-                {j.score.toFixed(2)}
-              </span>
-              <div className="flex justify-end">
-                <Badge status={j.status === 'completed' ? 'completed' : j.status === 'failed' ? 'failed' : 'running'}>
-                  {j.status}
-                </Badge>
-              </div>
-              <span className="text-right text-[11px] text-fg-3">{j.time}</span>
-            </div>
-          ))}
         </Card>
       </section>
     </div>

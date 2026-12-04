@@ -64,6 +64,9 @@ export interface TextToAnimeRequest {
   quality?: Quality;
   target_resolution?: Resolution;
   target_fps?: number;
+  width?: number;
+  height?: number;
+  num_frames?: number;
   story_id?: string | null;
 }
 

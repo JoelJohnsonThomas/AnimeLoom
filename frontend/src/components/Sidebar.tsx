@@ -5,6 +5,7 @@ import {
   FileText,
   Wand2,
   Film,
+  Clapperboard,
   Settings as SettingsIcon,
   BookOpen,
 } from 'lucide-react';
@@ -23,6 +24,7 @@ const NAV: NavItemDef[] = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/characters', label: 'Characters', icon: UserCircle2 },
   { to: '/script', label: 'Script Editor', icon: FileText },
+  { to: '/movie-studio', label: 'Anime Movie Studio', icon: Clapperboard },
   { to: '/generate', label: 'Generate', icon: Wand2 },
   { to: '/results', label: 'Results', icon: Film },
 ];
