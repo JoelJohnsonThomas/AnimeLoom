@@ -8,6 +8,7 @@ import { Field, Select, Textarea } from '@/components/ui/Input';
 import { useGenerateAnime } from '@/lib/hooks/useGenerate';
 import { useAppStore } from '@/lib/store';
 import type { Quality } from '@/lib/types';
+import { useHealth } from '@/lib/hooks/useHealth';
 
 const STARTER_STORY = `A young swordswoman travels through a quiet Japanese village during a spring evening. Cherry blossom petals drift through the lantern-lit street as she hears a distant sound, turns toward it, and begins to run. Use expressive hand-drawn 2D anime acting, carefully composed cinematic shots, detailed painted backgrounds, dramatic but readable action, and consistent character design throughout.`;
 
@@ -18,10 +19,16 @@ export function MovieStudio() {
   const [fps, setFps] = useState(24);
   const navigate = useNavigate();
   const generateAnime = useGenerateAnime();
+  const health = useHealth();
+  const backendReady = Boolean(health.data);
   const pushToast = useAppStore((s) => s.pushToast);
   const setActiveJob = useAppStore((s) => s.setActiveJob);
 
   async function onGenerate() {
+    if (!backendReady) {
+      pushToast({ kind: 'error', title: 'Generation backend not connected', body: 'The web preview is live, but the AI backend is not connected yet. Configure the GPU API URL before starting a render.' });
+      return;
+    }
     if (!story.trim()) {
       pushToast({ kind: 'error', title: 'Story required', body: 'Add a story or scene description before generating.' });
       return;
@@ -70,7 +77,7 @@ export function MovieStudio() {
             </div>
             <h2 className="font-display text-[22px] font-bold text-fg-1 mt-2">From story idea to anime sequence</h2>
             <p className="text-fg-2 text-[13px] mt-2 leading-relaxed">
-              Start with a story. AnimeLoom decomposes it into shots, then runs its configured character and video-generation pipeline.
+              Start with a story and send it to the connected generation engine. Scene breakdown, character consistency and final assembly depend on the configured backend.
               Keep each scene descriptive: action, emotion, setting and camera movement.
             </p>
           </div>
@@ -106,8 +113,8 @@ export function MovieStudio() {
             </Field>
             <div className="flex items-center justify-between gap-3 pt-1">
               <span className="text-[11px] text-fg-hint">{story.trim().length.toLocaleString()} characters</span>
-              <Button onClick={onGenerate} disabled={generateAnime.isPending || !story.trim()} size="lg" glow iconLeft={<Wand2 size={15} />}>
-                {generateAnime.isPending ? 'Queuing movie…' : 'Generate anime movie'}
+              <Button onClick={onGenerate} disabled={!backendReady || generateAnime.isPending || !story.trim()} size="lg" glow iconLeft={<Wand2 size={15} />}>
+                {generateAnime.isPending ? 'Queuing movie…' : backendReady ? 'Generate anime movie' : 'Backend not connected'}
               </Button>
             </div>
           </div>
@@ -115,7 +122,11 @@ export function MovieStudio() {
 
         <div className="flex flex-col gap-4">
           <Card>
-            <h3 className="text-[13px] font-semibold text-fg-1 mb-3">Render settings</h3>
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <h3 className="text-[13px] font-semibold text-fg-1">Render settings</h3>
+              <Badge status={backendReady ? 'completed' : 'failed'}>{backendReady ? 'API connected' : 'API offline'}</Badge>
+            </div>
+            {!backendReady && <p className="text-[11px] text-fg-hint mb-3 leading-relaxed">Frontend preview is live. Connect a compatible GPU backend using the VITE_API_URL environment variable to enable generation.</p>}
             <div className="flex flex-col gap-3">
               <Field label="Quality">
                 <Select value={quality} onChange={(e) => setQuality(e.target.value as Quality)}>
