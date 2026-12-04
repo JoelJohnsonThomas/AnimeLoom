@@ -131,10 +131,10 @@ export function MovieStudio() {
               </Field>
               <Field label="Native generation bucket">
                 <div className="rounded-md border border-border-subtle bg-bg-deep px-3 py-2 text-[13px] text-fg-1">
-                  832 × 480 <span className="text-fg-hint text-[11px]">· Wan landscape</span>
+                  832 × 480 <span className="text-fg-hint text-[11px]">· native Wan render</span>
                 </div>
               </Field>
-              <Field label="Output frame rate">
+              <Field label="Final export">\n                <div className="rounded-md border border-border-subtle bg-bg-deep px-3 py-2 text-[13px] text-fg-1">1920 × 1080 · 16:9 MP4</div>\n              </Field>\n              <Field label="Output frame rate">
                 <Select value={fps} onChange={(e) => setFps(Number(e.target.value))}>
                   <option value={24}>24 FPS · cinematic</option>
                   <option value={30}>30 FPS · smoother</option>
@@ -164,7 +164,7 @@ export function MovieStudio() {
               <li>02 · Character-conditioned shots</li>
               <li>03 · Wan video generation</li>
               <li>04 · Quality post-processing</li>
-              <li>05 · Movie assembly</li>
+              <li>05 · Movie assembly</li>\n              <li>06 · 1080p 16:9 H.264 export</li>
             </ol>
           </Card>
         </div>
