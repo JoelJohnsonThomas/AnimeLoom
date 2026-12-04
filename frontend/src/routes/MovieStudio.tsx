@@ -35,7 +35,12 @@ export function MovieStudio() {
     }
     try {
       const job = await generateAnime.mutateAsync({
-        text: `Movie title: ${title.trim() || 'Untitled Anime Film'}\n\nVisual direction: Japanese hand-drawn 2D anime film, sakuga-inspired key animation, expressive character acting, clean linework, painted cinematic backgrounds, deliberate camera language, consistent character appearance.\nAspect ratio: 16:9 landscape.\nStory:\n${story.trim()}`,
+        text: `Movie title: ${title.trim() || 'Untitled Anime Film'}
+
+Visual direction: Japanese hand-drawn 2D anime film, sakuga-inspired key animation, expressive character acting, clean linework, painted cinematic backgrounds, deliberate camera language, consistent character appearance.
+Aspect ratio: 16:9 landscape.
+Story:
+${story.trim()}`,
         quality,
         target_resolution: '720p',
         target_fps: fps,
@@ -145,7 +150,10 @@ export function MovieStudio() {
                   832 × 480 <span className="text-fg-hint text-[11px]">· native Wan render</span>
                 </div>
               </Field>
-              <Field label="Final export">\n                <div className="rounded-md border border-border-subtle bg-bg-deep px-3 py-2 text-[13px] text-fg-1">1920 × 1080 · 16:9 MP4</div>\n              </Field>\n              <Field label="Output frame rate">
+              <Field label="Final export">
+                <div className="rounded-md border border-border-subtle bg-bg-deep px-3 py-2 text-[13px] text-fg-1">1920 × 1080 · 16:9 MP4</div>
+              </Field>
+              <Field label="Output frame rate">
                 <Select value={fps} onChange={(e) => setFps(Number(e.target.value))}>
                   <option value={24}>24 FPS · cinematic</option>
                   <option value={30}>30 FPS · smoother</option>
@@ -175,7 +183,8 @@ export function MovieStudio() {
               <li>02 · Character-conditioned shots</li>
               <li>03 · Wan video generation</li>
               <li>04 · Quality post-processing</li>
-              <li>05 · Movie assembly</li>\n              <li>06 · 1080p 16:9 H.264 export</li>
+              <li>05 · Movie assembly</li>
+              <li>06 · 1080p 16:9 H.264 export</li>
             </ol>
           </Card>
         </div>
