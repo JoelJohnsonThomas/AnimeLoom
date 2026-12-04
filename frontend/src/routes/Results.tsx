@@ -13,11 +13,6 @@ interface ShotItem {
   videoPath?: string;
 }
 
-const SAMPLE_SHOTS: ShotItem[] = [
-  { name: 'shot_001', score: 0.91, status: 'completed' },
-  { name: 'shot_002', score: 0.84, status: 'completed' },
-  { name: 'shot_003', score: 0.88, status: 'completed' },
-];
 
 function scoreColor(score: number) {
   if (score >= 0.85) return 'var(--color-green)';
@@ -41,7 +36,7 @@ export function Results() {
         status: (s.status === 'failed' ? 'failed' : 'completed') as 'completed' | 'failed',
         videoPath: s.video_path ?? undefined,
       }))
-    : SAMPLE_SHOTS;
+    : [];
   const finalVideo = result?.final_video;
 
   const total = shots.length;
@@ -55,7 +50,7 @@ export function Results() {
         <p className="text-fg-hint text-[13px] mt-1">
           {activeId
             ? `Job ${activeId.slice(0, 8)}…`
-            : 'Showing sample shots. Generate from the Script Editor to see real output.'}
+            : 'Your real generated clips and final export will appear here.'}
         </p>
       </header>
 
@@ -108,9 +103,7 @@ export function Results() {
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-display font-semibold text-fg-1 text-[18px]">Final Video</h3>
           {finalVideo ? (
-            <Button variant="secondary" iconLeft={<Download size={14} />}>
-              Download
-            </Button>
+            <a href={finalVideo} download className="inline-flex items-center gap-2 rounded-md border border-border-subtle px-3 py-2 text-[12px] font-semibold text-fg-1 hover:bg-bg-surface"><Download size={14} /> Download</a>
           ) : null}
         </div>
         <div className="aspect-video rounded-lg border border-border-subtle bg-bg-deep flex items-center justify-center">
@@ -120,7 +113,7 @@ export function Results() {
             <div className="flex flex-col items-center gap-2 text-fg-3">
               <Film size={32} strokeWidth={1.25} />
               <span className="text-[12px]">
-                {job.data?.status === 'running' ? 'Generating…' : 'No video yet'}
+                {job.data?.status === 'running' ? 'Generating…' : job.data?.status === 'failed' ? 'Generation failed — check job details' : 'No video yet'}
               </span>
             </div>
           )}
@@ -130,7 +123,7 @@ export function Results() {
       {/* Shot grid */}
       <div>
         <h3 className="text-[14px] font-semibold text-fg-1 mb-3">Shots</h3>
-        <div className="grid grid-cols-4 gap-3">
+        {shots.length === 0 ? <Card><p className="py-6 text-center text-[12px] text-fg-hint">No real shot outputs yet. Start a movie render after the backend is connected.</p></Card> : <div className="grid grid-cols-4 gap-3">
           {shots.map((s) => (
             <Card
               key={s.name}
@@ -159,7 +152,7 @@ export function Results() {
               </div>
             </Card>
           ))}
-        </div>
+        </div>}
       </div>
     </div>
   );
