@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Wand2, UserPlus, Film, Users, CheckCircle2, Activity } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { SakuraOverlay } from '@/components/brand/SakuraOverlay';
 import { useCharacters } from '@/lib/hooks/useCharacters';
