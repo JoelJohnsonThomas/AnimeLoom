@@ -14,6 +14,7 @@ import { Generate } from '@/routes/Generate';
 import { Results } from '@/routes/Results';
 import { Settings } from '@/routes/Settings';
 import { Docs } from '@/routes/Docs';
+import { MovieStudio } from '@/routes/MovieStudio';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -34,6 +35,7 @@ const router = createBrowserRouter(
         { index: true, element: <Dashboard /> },
         { path: 'characters', element: <Characters /> },
         { path: 'script', element: <ScriptEditor /> },
+        { path: 'movie-studio', element: <MovieStudio /> },
         { path: 'generate', element: <Generate /> },
         { path: 'generate/:jobId', element: <Generate /> },
         { path: 'results', element: <Results /> },
