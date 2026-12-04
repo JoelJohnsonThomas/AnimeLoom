@@ -76,6 +76,9 @@ class TextToAnimeRequest(BaseModel):
     quality: str = Field("standard", description="Quality preset: draft, standard, high")
     target_resolution: str = Field("720p", description="Target resolution: 480p, 720p, 1080p")
     target_fps: int = Field(24, ge=4, le=60, description="Target frames per second")
+    width: int = Field(832, ge=256, le=1920, description="Landscape generation width")
+    height: int = Field(480, ge=256, le=1080, description="Landscape generation height")
+    num_frames: int = Field(81, ge=5, le=241, description="Frames per shot; Wan prefers 4k+1")
     story_id: Optional[str] = Field(None, description="Story ID for resume support")
 
 
