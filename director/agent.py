@@ -134,6 +134,10 @@ class _AnimatorAgent:
         shot_index: int = 0,
         feedback: Optional[Dict] = None,
         audio_ref: Optional[str] = None,
+        width: int = 832,
+        height: int = 480,
+        num_frames: int = 81,
+        fps: int = 16,
     ) -> Dict:
         """Generate a shot video, returning metadata dict with *video_path*.
 
@@ -156,6 +160,10 @@ class _AnimatorAgent:
                 character_loras=characters,
                 pose_reference=pose_ref,
                 shot_index=shot_index,
+                width=width,
+                height=height,
+                num_frames=num_frames,
+                fps=fps,
             )
             return result
         except Exception as e:
@@ -443,6 +451,10 @@ class DirectorAgent:
         self.warehouse = warehouse_path or os.getenv("AI_CACHE_ROOT", "./warehouse")
         self.asset_memory = AssetMemoryBank(self.warehouse)
         self.quality = quality
+        self.output_width = 832
+        self.output_height = 480
+        self.output_fps = 24
+        self.num_frames = 81
 
         self.agents = {
             "character": _CharacterAgent(self.warehouse, self.asset_memory),
@@ -530,7 +542,8 @@ class DirectorAgent:
         }
 
     def process_text_story(
-        self, text: str, story_id: str = None
+        self, text: str, story_id: str = None, width: int = 832,
+        height: int = 480, target_fps: int = 24, num_frames: int = 81,
     ) -> Dict[str, Any]:
         """
         Process a natural-language story description (Sora-like interface).
@@ -545,6 +558,10 @@ class DirectorAgent:
         Returns:
             Dict with generated video paths and metadata.
         """
+        self.output_width = width
+        self.output_height = height
+        self.output_fps = target_fps
+        self.num_frames = num_frames
         print(f"Decomposing story text ({len(text)} chars)...")
         script = self._story_decomposer.decompose(text)
         print(f"Generated script:\n{script[:500]}{'...' if len(script) > 500 else ''}\n")
@@ -617,15 +634,20 @@ class DirectorAgent:
             pose_ref=shot.get("pose_ref"),
             shot_index=shot_index,
             audio_ref=shot.get("audio_ref"),
+            width=self.output_width,
+            height=self.output_height,
+            num_frames=self.num_frames,
+            fps=16,
         )
 
         # Post-processing: upscale + color grade (skip for placeholders)
         video_path = result.get("video_path", "")
         is_s2v = result.get("status") == "s2v"
         if video_path and result.get("status") != "placeholder" and self.quality != "draft":
-            target_fps, spatial_scale, source_fps = self.QUALITY_PRESETS.get(
+            _, spatial_scale, source_fps = self.QUALITY_PRESETS.get(
                 self.quality, self.QUALITY_PRESETS["standard"]
             )
+            target_fps = self.output_fps
             # Backends report their actual output fps (Wan 16, AnimateDiff 8)
             source_fps = result.get("fps", source_fps)
             pp_path = video_path.replace(".mp4", "_pp.mp4")
@@ -685,6 +707,10 @@ class DirectorAgent:
                 pose_ref=shot.get("pose_ref"),
                 shot_index=shot_index,
                 feedback=feedback,
+                width=self.output_width,
+                height=self.output_height,
+                num_frames=self.num_frames,
+                fps=16,
             )
             result["quality_score"] = self.agents["evaluator"].evaluate_shot(
                 result.get("video_path", ""), shot["characters"]
